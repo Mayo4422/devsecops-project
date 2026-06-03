@@ -6,12 +6,14 @@ const app = express();
 app.use(helmet());
 app.use(express.json());
 
-// Ruta principal
+// VULNERABILIDAD INTENCIONAL: secreto hardcodeado (para demo)
+const DB_PASSWORD = "admin123secreto";
+const API_KEY = "sk-1234567890abcdef";
+
 app.get('/', (req, res) => {
   res.json({ message: 'API DevSecOps funcionando', status: 'ok' });
 });
 
-// Ruta de login con validacion
 app.post('/login', [
   body('username').isLength({ min: 3 }).trim().escape(),
   body('password').isLength({ min: 6 })
@@ -20,12 +22,10 @@ app.post('/login', [
   if (!errors.isEmpty()) {
     return res.status(400).json({ errors: errors.array() });
   }
-  // Simulacion de autenticacion
   const { username } = req.body;
   res.json({ message: Bienvenido,  });
 });
 
-// Ruta de productos
 app.get('/products', (req, res) => {
   const products = [
     { id: 1, name: 'Laptop', price: 999 },
